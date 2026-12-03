@@ -1,0 +1,35 @@
+# Вход в магазин снаружи: ingress gateway Istio принимает HTTP на порту 80 и отправляет
+# всё в сервис shop. С вашего компьютера это http://127.0.0.1:20600
+# (NodePort 30180, см. istio/gateway-values.yaml и kind-config.yaml).
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: shop-gateway
+spec:
+  selector:
+    istio: ingress          # поды ingress gateway (Helm-релиз istio-ingress)
+  servers:
+    - port:
+        number: 80
+        name: http
+        protocol: HTTP
+      hosts:
+        - "*"
+---
+# Маршрут для запросов, пришедших на shop-gateway. Действует только на ingress gateway
+# (поле gateways), а не на sidecar-ы внутри сетки.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: shop-ingress
+spec:
+  hosts:
+    - "*"
+  gateways:
+    - shop-gateway
+  http:
+    - route:
+        - destination:
+            host: shop
+            port:
+              number: 8080

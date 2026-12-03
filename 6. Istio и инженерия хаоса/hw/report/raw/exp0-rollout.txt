@@ -1,0 +1,1 @@
+deployment "catalog-v1" successfully rolled out

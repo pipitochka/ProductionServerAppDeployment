@@ -1,0 +1,3 @@
+{"type":"CONSECUTIVE_5XX","timestamp":"2026-12-03T12:12:26.690Z","cluster_name":"outbound|8080||catalog.shop.svc.cluster.local","upstream_url":"10.244.0.26:8080","action":"EJECT","num_ejections":1,"enforced":true,"eject_consecutive_event":{}}
+{"type":"CONSECUTIVE_5XX","timestamp":"2026-12-03T12:13:01.423Z","secs_since_last_action":"34","cluster_name":"outbound|8080||catalog.shop.svc.cluster.local","upstream_url":"10.244.0.26:8080","action":"UNEJECT","num_ejections":1,"enforced":false}
+{"type":"CONSECUTIVE_5XX","timestamp":"2026-12-03T12:13:04.664Z","secs_since_last_action":"3","cluster_name":"outbound|8080||catalog.shop.svc.cluster.local","upstream_url":"10.244.0.26:8080","action":"EJECT","num_ejections":2,"enforced":true,"eject_consecutive_event":{}}

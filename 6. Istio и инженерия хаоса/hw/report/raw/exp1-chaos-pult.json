@@ -1,0 +1,361 @@
+{
+  "time": "2026-12-03T12:06:25.243Z",
+  "window_s": 60,
+  "target": "http://istio-ingress.istio-ingress.svc.cluster.local",
+  "load": {
+    "product_rps": 5.0,
+    "checkout_rps": 1.0,
+    "client_timeout_s": 5.0
+  },
+  "routes": {
+    "product": {
+      "requests": 308,
+      "rps": 5.13,
+      "success_pct": 0.0,
+      "p50_ms": 5012,
+      "p95_ms": 5016,
+      "max_ms": 5021,
+      "errors": {
+        "timeout": 308
+      },
+      "degraded_pct": null
+    },
+    "checkout": {
+      "requests": 70,
+      "rps": 1.17,
+      "success_pct": 0.0,
+      "p50_ms": 5012,
+      "p95_ms": 5016,
+      "max_ms": 5019,
+      "errors": {
+        "timeout": 70
+      }
+    }
+  },
+  "timeline": [
+    {
+      "from_s": -60,
+      "to_s": -55,
+      "product": {
+        "requests": 24,
+        "rps": 4.8,
+        "success_pct": 0.0,
+        "p50_ms": 5013,
+        "p95_ms": 5016,
+        "max_ms": 5021,
+        "errors": {
+          "timeout": 24
+        },
+        "degraded_pct": null
+      },
+      "checkout": {
+        "requests": 7,
+        "rps": 1.4,
+        "success_pct": 0.0,
+        "p50_ms": 5011,
+        "p95_ms": 5015,
+        "max_ms": 5015,
+        "errors": {
+          "timeout": 7
+        }
+      }
+    },
+    {
+      "from_s": -55,
+      "to_s": -50,
+      "product": {
+        "requests": 22,
+        "rps": 4.4,
+        "success_pct": 0.0,
+        "p50_ms": 5012,
+        "p95_ms": 5015,
+        "max_ms": 5015,
+        "errors": {
+          "timeout": 22
+        },
+        "degraded_pct": null
+      },
+      "checkout": {
+        "requests": 5,
+        "rps": 1.0,
+        "success_pct": 0.0,
+        "p50_ms": 5010,
+        "p95_ms": 5012,
+        "max_ms": 5012,
+        "errors": {
+          "timeout": 5
+        }
+      }
+    },
+    {
+      "from_s": -50,
+      "to_s": -45,
+      "product": {
+        "requests": 16,
+        "rps": 3.2,
+        "success_pct": 0.0,
+        "p50_ms": 5010,
+        "p95_ms": 5015,
+        "max_ms": 5015,
+        "errors": {
+          "timeout": 16
+        },
+        "degraded_pct": null
+      },
+      "checkout": {
+        "requests": 13,
+        "rps": 2.6,
+        "success_pct": 0.0,
+        "p50_ms": 5013,
+        "p95_ms": 5016,
+        "max_ms": 5016,
+        "errors": {
+          "timeout": 13
+        }
+      }
+    },
+    {
+      "from_s": -45,
+      "to_s": -40,
+      "product": {
+        "requests": 26,
+        "rps": 5.2,
+        "success_pct": 0.0,
+        "p50_ms": 5011,
+        "p95_ms": 5016,
+        "max_ms": 5018,
+        "errors": {
+          "timeout": 26
+        },
+        "degraded_pct": null
+      },
+      "checkout": {
+        "requests": 3,
+        "rps": 0.6,
+        "success_pct": 0.0,
+        "p50_ms": 5013,
+        "p95_ms": 5014,
+        "max_ms": 5014,
+        "errors": {
+          "timeout": 3
+        }
+      }
+    },
+    {
+      "from_s": -40,
+      "to_s": -35,
+      "product": {
+        "requests": 29,
+        "rps": 5.8,
+        "success_pct": 0.0,
+        "p50_ms": 5011,
+        "p95_ms": 5015,
+        "max_ms": 5016,
+        "errors": {
+          "timeout": 29
+        },
+        "degraded_pct": null
+      },
+      "checkout": {
+        "requests": 4,
+        "rps": 0.8,
+        "success_pct": 0.0,
+        "p50_ms": 5012,
+        "p95_ms": 5012,
+        "max_ms": 5012,
+        "errors": {
+          "timeout": 4
+        }
+      }
+    },
+    {
+      "from_s": -35,
+      "to_s": -30,
+      "product": {
+        "requests": 28,
+        "rps": 5.6,
+        "success_pct": 0.0,
+        "p50_ms": 5012,
+        "p95_ms": 5015,
+        "max_ms": 5016,
+        "errors": {
+          "timeout": 28
+        },
+        "degraded_pct": null
+      },
+      "checkout": {
+        "requests": 6,
+        "rps": 1.2,
+        "success_pct": 0.0,
+        "p50_ms": 5012,
+        "p95_ms": 5019,
+        "max_ms": 5019,
+        "errors": {
+          "timeout": 6
+        }
+      }
+    },
+    {
+      "from_s": -30,
+      "to_s": -25,
+      "product": {
+        "requests": 35,
+        "rps": 7.0,
+        "success_pct": 0.0,
+        "p50_ms": 5012,
+        "p95_ms": 5015,
+        "max_ms": 5015,
+        "errors": {
+          "timeout": 35
+        },
+        "degraded_pct": null
+      },
+      "checkout": {
+        "requests": 2,
+        "rps": 0.4,
+        "success_pct": 0.0,
+        "p50_ms": 5012,
+        "p95_ms": 5014,
+        "max_ms": 5014,
+        "errors": {
+          "timeout": 2
+        }
+      }
+    },
+    {
+      "from_s": -25,
+      "to_s": -20,
+      "product": {
+        "requests": 21,
+        "rps": 4.2,
+        "success_pct": 0.0,
+        "p50_ms": 5012,
+        "p95_ms": 5017,
+        "max_ms": 5018,
+        "errors": {
+          "timeout": 21
+        },
+        "degraded_pct": null
+      },
+      "checkout": {
+        "requests": 2,
+        "rps": 0.4,
+        "success_pct": 0.0,
+        "p50_ms": 5011,
+        "p95_ms": 5011,
+        "max_ms": 5011,
+        "errors": {
+          "timeout": 2
+        }
+      }
+    },
+    {
+      "from_s": -20,
+      "to_s": -15,
+      "product": {
+        "requests": 23,
+        "rps": 4.6,
+        "success_pct": 0.0,
+        "p50_ms": 5012,
+        "p95_ms": 5015,
+        "max_ms": 5017,
+        "errors": {
+          "timeout": 23
+        },
+        "degraded_pct": null
+      },
+      "checkout": {
+        "requests": 9,
+        "rps": 1.8,
+        "success_pct": 0.0,
+        "p50_ms": 5010,
+        "p95_ms": 5015,
+        "max_ms": 5015,
+        "errors": {
+          "timeout": 9
+        }
+      }
+    },
+    {
+      "from_s": -15,
+      "to_s": -10,
+      "product": {
+        "requests": 32,
+        "rps": 6.4,
+        "success_pct": 0.0,
+        "p50_ms": 5012,
+        "p95_ms": 5015,
+        "max_ms": 5018,
+        "errors": {
+          "timeout": 32
+        },
+        "degraded_pct": null
+      },
+      "checkout": {
+        "requests": 10,
+        "rps": 2.0,
+        "success_pct": 0.0,
+        "p50_ms": 5012,
+        "p95_ms": 5017,
+        "max_ms": 5017,
+        "errors": {
+          "timeout": 10
+        }
+      }
+    },
+    {
+      "from_s": -10,
+      "to_s": -5,
+      "product": {
+        "requests": 27,
+        "rps": 5.4,
+        "success_pct": 0.0,
+        "p50_ms": 5011,
+        "p95_ms": 5016,
+        "max_ms": 5017,
+        "errors": {
+          "timeout": 27
+        },
+        "degraded_pct": null
+      },
+      "checkout": {
+        "requests": 7,
+        "rps": 1.4,
+        "success_pct": 0.0,
+        "p50_ms": 5012,
+        "p95_ms": 5016,
+        "max_ms": 5016,
+        "errors": {
+          "timeout": 7
+        }
+      }
+    },
+    {
+      "from_s": -5,
+      "to_s": 0,
+      "product": {
+        "requests": 25,
+        "rps": 5.0,
+        "success_pct": 0.0,
+        "p50_ms": 5012,
+        "p95_ms": 5014,
+        "max_ms": 5014,
+        "errors": {
+          "timeout": 25
+        },
+        "degraded_pct": null
+      },
+      "checkout": {
+        "requests": 2,
+        "rps": 0.4,
+        "success_pct": 0.0,
+        "p50_ms": 5008,
+        "p95_ms": 5012,
+        "max_ms": 5012,
+        "errors": {
+          "timeout": 2
+        }
+      }
+    }
+  ]
+}

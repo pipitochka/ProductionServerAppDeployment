@@ -1,0 +1,35 @@
+# Дополнения Istio для наблюдения: Prometheus (метрики Envoy) и Kiali (граф сервисной сетки).
+# Применяется одной командой (scripts/setup.sh делает это сам):
+#   kubectl --context kind-c06-mesh apply -k addons/
+# Файлы prometheus.yaml и kiali.yaml — копии samples/addons из релиза Istio 1.32.0
+# с минимальными правками (см. комментарии в начале файлов). Здесь же — патчи, которые
+# открывают оба сервиса наружу через NodePort; kind-config.yaml пробрасывает эти порты
+# на 127.0.0.1 вашего компьютера.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - prometheus.yaml
+  - kiali.yaml
+patches:
+  - target:
+      kind: Service
+      name: prometheus
+      namespace: istio-system
+    patch: |-
+      - op: replace
+        path: /spec/type
+        value: NodePort
+      - op: add
+        path: /spec/ports/0/nodePort
+        value: 30183          # http://127.0.0.1:20603
+  - target:
+      kind: Service
+      name: kiali
+      namespace: istio-system
+    patch: |-
+      - op: add
+        path: /spec/type
+        value: NodePort
+      - op: add
+        path: /spec/ports/0/nodePort
+        value: 30182          # http://127.0.0.1:20602/kiali

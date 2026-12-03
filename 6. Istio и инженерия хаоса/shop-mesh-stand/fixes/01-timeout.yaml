@@ -1,0 +1,30 @@
+# Исправление к эксперименту 1.
+# Применить:  kubectl --context kind-c06-mesh apply -f fixes/01-timeout.yaml
+# Убрать:     kubectl --context kind-c06-mesh delete -f fixes/01-timeout.yaml
+#
+# Сбой — VirtualService ranker: Envoy вызывающего задерживает 100 % запросов на 3 с.
+# Таймаут в том же VirtualService не действует: на маршруте с fault таймаут игнорируется.
+# Цепочка страницы товара: shop → recommendations → ranker.
+# Таймаут ставится на прыжок выше сбоя, то есть на вызов, который делает shop:
+# VirtualService recommendations.
+#
+# Граница по закону Литтла. У shop 2 × 6 = 12 слотов, страницы идут ~5/с и делят очередь
+# с ~1 заказом/с. Пока ответ не пришёл, слот занят. 12 / 6 ≈ 2 с — верх, после которого
+# очередь растёт. В норме страница ≈ 40 мс, вызов ranker — 10–30 мс. 300 мс — запас
+# к норме и сильно ниже границы насыщения: 6 × 0,3 = 1,8 слота.
+#
+# Слишком маленький таймаут резал бы здоровые ответы. Слишком большой (близко к 2 с
+# и тем более 3 с задержки) снова занимает все слоты, и заказы стоят в той же очереди.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: recommendations
+  namespace: shop
+spec:
+  hosts:
+    - recommendations
+  http:
+    - timeout: 300ms
+      route:
+        - destination:
+            host: recommendations

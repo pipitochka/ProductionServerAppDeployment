@@ -1,0 +1,35 @@
+# Приложение «Магазин»: всё, что лежит в папке app/. Применяется одной командой:
+#   kubectl --context kind-c06-mesh apply -k app/
+# (скрипт scripts/setup.sh делает это сам).
+#
+# Код сервисов — обычные .py-файлы рядом. configMapGenerator собирает их в ConfigMap
+# shop-code, который монтируется в каждый под в /app. Свой образ собирать не нужно:
+# все сервисы работают на официальном образе python:3.12.16-slim.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: shop
+resources:
+  - namespace.yaml
+  - ingress.yaml
+  - shop.yaml
+  - catalog.yaml
+  - recommendations.yaml
+  - ranker.yaml
+  - orders.yaml
+  - payments.yaml
+  - loadgen.yaml
+configMapGenerator:
+  - name: shop-code
+    files:
+      - common.py
+      - shop.py
+      - catalog.py
+      - recommendations.py
+      - ranker.py
+      - orders.py
+      - payments.py
+      - loadgen.py
+generatorOptions:
+  # Постоянное имя shop-code (без хеш-суффикса): на него ссылается и манифест эксперимента 3.
+  # Обратная сторона: после правки .py поды нужно перезапустить — setup.sh делает это сам.
+  disableNameSuffixHash: true

@@ -1,0 +1,48 @@
+# Значения Helm-чарта istiod (Istio 1.32.0) для стенда — управляющая часть Istio.
+# Ставится скриптом scripts/setup.sh примерно так:
+#   helm upgrade --install istiod istiod --repo https://blob.istio.io/istio-release/charts \
+#     --version 1.32.0 -n istio-system --kube-context kind-c06-mesh -f istio/istiod-values.yaml
+# Здесь только то, что отличается от значений чарта по умолчанию. Режим — sidecar
+# (Envoy рядом с каждым подом приложения), не ambient.
+
+# Одна реплика istiod без автомасштабирования и с маленьким запросом ресурсов:
+# стенд должен помещаться на ноутбуке (Docker с 2 CPU и 4 ГБ памяти).
+autoscaleEnabled: false
+replicaCount: 1
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+
+meshConfig:
+  # Access-лог Envoy — в stdout контейнера istio-proxy каждого пода:
+  #   kubectl --context kind-c06-mesh -n shop logs deploy/shop -c istio-proxy
+  # В каждой строке сразу после кода ответа — флаги ответа Envoy (DI, FI, UT, URX, UO, UH...).
+  accessLogFile: /dev/stdout
+  # Политику повторов по умолчанию (defaultHttpRetryPolicy) и таймауты НЕ трогаем:
+  # изучаем, как Istio ведёт себя «из коробки».
+  defaultConfig:
+    # Дополнительные счётчики Envoy в Prometheus (по умолчанию Istio их не отдаёт):
+    # повторы, таймауты, неудачные подключения и outlier detection — по каждому сервису-
+    # получателю в каждом поде. Например: envoy_cluster_upstream_rq_retry,
+    # envoy_cluster_outlier_detection_ejections_active.
+    proxyStatsMatcher:
+      inclusionRegexps:
+        - ".*upstream_rq_retry.*"
+        - ".*upstream_rq_timeout"
+        - ".*upstream_rq_per_try_timeout"
+        - ".*upstream_cx_connect_fail"
+        - ".*outlier_detection.*"
+
+global:
+  proxy:
+    # Запросы ресурсов контейнера istio-proxy (Envoy) в каждом поде приложения.
+    # По умолчанию 100m CPU и 128Mi памяти — для десятка подов стенда это слишком много.
+    # Лимиты остаются как в чарте (2 CPU, 1Gi).
+    resources:
+      requests:
+        cpu: 10m
+        memory: 48Mi
+    # События outlier detection (Envoy исключил под из балансировки / вернул его) тоже
+    # пишутся в stdout istio-proxy — видно, какой именно клиент и когда исключил под.
+    outlierLogPath: /dev/stdout

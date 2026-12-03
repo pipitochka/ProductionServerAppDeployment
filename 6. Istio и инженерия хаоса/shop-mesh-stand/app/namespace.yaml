@@ -1,0 +1,9 @@
+# Пространство имён магазина. Метка istio-injection=enabled включает автоматическое
+# внедрение sidecar-контейнера istio-proxy (Envoy) в каждый новый под этого пространства.
+# Поэтому у подов приложения READY 2/2: контейнер сервиса + istio-proxy.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shop
+  labels:
+    istio-injection: enabled

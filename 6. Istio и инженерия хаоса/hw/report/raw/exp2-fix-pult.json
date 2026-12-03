@@ -1,0 +1,309 @@
+{
+  "time": "2026-12-03T12:10:55.587Z",
+  "window_s": 60,
+  "target": "http://istio-ingress.istio-ingress.svc.cluster.local",
+  "load": {
+    "product_rps": 5.0,
+    "checkout_rps": 1.0,
+    "client_timeout_s": 5.0
+  },
+  "routes": {
+    "product": {
+      "requests": 280,
+      "rps": 4.67,
+      "success_pct": 100.0,
+      "p50_ms": 49,
+      "p95_ms": 63,
+      "max_ms": 70,
+      "errors": {},
+      "degraded_pct": 0.0
+    },
+    "checkout": {
+      "requests": 56,
+      "rps": 0.93,
+      "success_pct": 100.0,
+      "p50_ms": 73,
+      "p95_ms": 108,
+      "max_ms": 119,
+      "errors": {}
+    }
+  },
+  "timeline": [
+    {
+      "from_s": -60,
+      "to_s": -55,
+      "product": {
+        "requests": 21,
+        "rps": 4.2,
+        "success_pct": 100.0,
+        "p50_ms": 52,
+        "p95_ms": 59,
+        "max_ms": 60,
+        "errors": {},
+        "degraded_pct": 0.0
+      },
+      "checkout": {
+        "requests": 5,
+        "rps": 1.0,
+        "success_pct": 100.0,
+        "p50_ms": 84,
+        "p95_ms": 89,
+        "max_ms": 89,
+        "errors": {}
+      }
+    },
+    {
+      "from_s": -55,
+      "to_s": -50,
+      "product": {
+        "requests": 22,
+        "rps": 4.4,
+        "success_pct": 100.0,
+        "p50_ms": 48,
+        "p95_ms": 62,
+        "max_ms": 66,
+        "errors": {},
+        "degraded_pct": 0.0
+      },
+      "checkout": {
+        "requests": 4,
+        "rps": 0.8,
+        "success_pct": 100.0,
+        "p50_ms": 59,
+        "p95_ms": 102,
+        "max_ms": 102,
+        "errors": {}
+      }
+    },
+    {
+      "from_s": -50,
+      "to_s": -45,
+      "product": {
+        "requests": 30,
+        "rps": 6.0,
+        "success_pct": 100.0,
+        "p50_ms": 47,
+        "p95_ms": 58,
+        "max_ms": 62,
+        "errors": {},
+        "degraded_pct": 0.0
+      },
+      "checkout": {
+        "requests": 3,
+        "rps": 0.6,
+        "success_pct": 100.0,
+        "p50_ms": 78,
+        "p95_ms": 100,
+        "max_ms": 100,
+        "errors": {}
+      }
+    },
+    {
+      "from_s": -45,
+      "to_s": -40,
+      "product": {
+        "requests": 19,
+        "rps": 3.8,
+        "success_pct": 100.0,
+        "p50_ms": 46,
+        "p95_ms": 66,
+        "max_ms": 66,
+        "errors": {},
+        "degraded_pct": 0.0
+      },
+      "checkout": {
+        "requests": 4,
+        "rps": 0.8,
+        "success_pct": 100.0,
+        "p50_ms": 80,
+        "p95_ms": 112,
+        "max_ms": 112,
+        "errors": {}
+      }
+    },
+    {
+      "from_s": -40,
+      "to_s": -35,
+      "product": {
+        "requests": 21,
+        "rps": 4.2,
+        "success_pct": 100.0,
+        "p50_ms": 52,
+        "p95_ms": 64,
+        "max_ms": 65,
+        "errors": {},
+        "degraded_pct": 0.0
+      },
+      "checkout": {
+        "requests": 3,
+        "rps": 0.6,
+        "success_pct": 100.0,
+        "p50_ms": 83,
+        "p95_ms": 86,
+        "max_ms": 86,
+        "errors": {}
+      }
+    },
+    {
+      "from_s": -35,
+      "to_s": -30,
+      "product": {
+        "requests": 22,
+        "rps": 4.4,
+        "success_pct": 100.0,
+        "p50_ms": 49,
+        "p95_ms": 59,
+        "max_ms": 62,
+        "errors": {},
+        "degraded_pct": 0.0
+      },
+      "checkout": {
+        "requests": 11,
+        "rps": 2.2,
+        "success_pct": 100.0,
+        "p50_ms": 77,
+        "p95_ms": 119,
+        "max_ms": 119,
+        "errors": {}
+      }
+    },
+    {
+      "from_s": -30,
+      "to_s": -25,
+      "product": {
+        "requests": 22,
+        "rps": 4.4,
+        "success_pct": 100.0,
+        "p50_ms": 49,
+        "p95_ms": 64,
+        "max_ms": 68,
+        "errors": {},
+        "degraded_pct": 0.0
+      },
+      "checkout": {
+        "requests": 5,
+        "rps": 1.0,
+        "success_pct": 100.0,
+        "p50_ms": 70,
+        "p95_ms": 85,
+        "max_ms": 85,
+        "errors": {}
+      }
+    },
+    {
+      "from_s": -25,
+      "to_s": -20,
+      "product": {
+        "requests": 29,
+        "rps": 5.8,
+        "success_pct": 100.0,
+        "p50_ms": 49,
+        "p95_ms": 65,
+        "max_ms": 70,
+        "errors": {},
+        "degraded_pct": 0.0
+      },
+      "checkout": {
+        "requests": 5,
+        "rps": 1.0,
+        "success_pct": 100.0,
+        "p50_ms": 59,
+        "p95_ms": 93,
+        "max_ms": 93,
+        "errors": {}
+      }
+    },
+    {
+      "from_s": -20,
+      "to_s": -15,
+      "product": {
+        "requests": 18,
+        "rps": 3.6,
+        "success_pct": 100.0,
+        "p50_ms": 48,
+        "p95_ms": 65,
+        "max_ms": 65,
+        "errors": {},
+        "degraded_pct": 0.0
+      },
+      "checkout": {
+        "requests": 2,
+        "rps": 0.4,
+        "success_pct": 100.0,
+        "p50_ms": 70,
+        "p95_ms": 86,
+        "max_ms": 86,
+        "errors": {}
+      }
+    },
+    {
+      "from_s": -15,
+      "to_s": -10,
+      "product": {
+        "requests": 27,
+        "rps": 5.4,
+        "success_pct": 100.0,
+        "p50_ms": 50,
+        "p95_ms": 65,
+        "max_ms": 70,
+        "errors": {},
+        "degraded_pct": 0.0
+      },
+      "checkout": {
+        "requests": 3,
+        "rps": 0.6,
+        "success_pct": 100.0,
+        "p50_ms": 51,
+        "p95_ms": 85,
+        "max_ms": 85,
+        "errors": {}
+      }
+    },
+    {
+      "from_s": -10,
+      "to_s": -5,
+      "product": {
+        "requests": 26,
+        "rps": 5.2,
+        "success_pct": 100.0,
+        "p50_ms": 49,
+        "p95_ms": 61,
+        "max_ms": 66,
+        "errors": {},
+        "degraded_pct": 0.0
+      },
+      "checkout": {
+        "requests": 7,
+        "rps": 1.4,
+        "success_pct": 100.0,
+        "p50_ms": 68,
+        "p95_ms": 81,
+        "max_ms": 81,
+        "errors": {}
+      }
+    },
+    {
+      "from_s": -5,
+      "to_s": 0,
+      "product": {
+        "requests": 23,
+        "rps": 4.6,
+        "success_pct": 100.0,
+        "p50_ms": 48,
+        "p95_ms": 59,
+        "max_ms": 60,
+        "errors": {},
+        "degraded_pct": 0.0
+      },
+      "checkout": {
+        "requests": 4,
+        "rps": 0.8,
+        "success_pct": 100.0,
+        "p50_ms": 77,
+        "p95_ms": 100,
+        "max_ms": 100,
+        "errors": {}
+      }
+    }
+  ]
+}

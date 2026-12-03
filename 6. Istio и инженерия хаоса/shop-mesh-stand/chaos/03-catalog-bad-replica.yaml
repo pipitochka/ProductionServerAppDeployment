@@ -1,0 +1,77 @@
+# Эксперимент 3. «Плохая реплика каталога».
+# Что делает: запускает ещё один под каталога — Deployment catalog-v2 (1 реплика) с метками
+#   app=catalog и version=v2. По метке app=catalog он попадает в Service catalog и начинает
+#   получать свою долю запросов наравне с тремя подами catalog-v1. Этот под неисправен:
+#   переменная ALWAYS_FAIL=500 заставляет его отвечать кодом 500 на каждый запрос, при этом
+#   проверка готовности (/healthz) у него проходит — Kubernetes считает под здоровым.
+# Включить:   kubectl --context kind-c06-mesh apply -f chaos/03-catalog-bad-replica.yaml
+# Выключить:  kubectl --context kind-c06-mesh delete -f chaos/03-catalog-bad-replica.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-v2
+  namespace: shop
+  labels:
+    app: catalog
+    version: v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalog
+      version: v2
+  template:
+    metadata:
+      labels:
+        app: catalog
+        version: v2
+    spec:
+      terminationGracePeriodSeconds: 20
+      containers:
+        - name: catalog
+          image: python:3.12.16-slim
+          command: ["python", "-u", "/app/catalog.py"]
+          env:
+            - name: SERVICE
+              value: catalog
+            - name: VERSION
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['version']
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: ALWAYS_FAIL       # учебная неисправность: каждый ответ — 500
+              value: "500"
+            - name: PYTHONDONTWRITEBYTECODE
+              value: "1"
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: code
+              mountPath: /app
+              readOnly: true
+      volumes:
+        - name: code
+          configMap:
+            name: shop-code
