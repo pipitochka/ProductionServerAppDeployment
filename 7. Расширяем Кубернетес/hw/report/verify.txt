@@ -1,0 +1,156 @@
+===== отклоняет API =====
+--- ball-size-0.yaml ---
+The Ball "b0" is invalid: spec.size: Invalid value: 0: spec.size in body should be greater than or equal to 1
+--- ball-purple.yaml ---
+The Ball "purple-1" is invalid: 
+* spec.color: Unsupported value: "purple": supported values: "red", "gold", "blue", "green", "silver"
+* <nil>: Invalid value: null: some validation rules were not checked because the object was invalid; correct the existing errors to complete validation
+--- ball-gold-small.yaml ---
+The Ball "gold-small" is invalid: spec: Invalid value: золотой шарик меньше 20 см не бывает
+--- garland-too-long.yaml ---
+The Garland "too-long" is invalid: spec: Invalid value: гирлянда длиннее 10 м на ёлку не влезет
+--- tree-bare.yaml ---
+The Tree "bare" is invalid: spec: Invalid value: ёлка без гирлянд и без звезды — не празднично
+
+===== принимаем =====
+ball.newyear.example.com/red-1 created
+garland.newyear.example.com/window created
+tree.newyear.example.com/main created
+
+===== жду status.ready =====
+try 1 tree.ready=
+try 2 tree.ready=true
+
+===== get =====
+NAME                                         SIZE   COLOR    READY
+ball.newyear.example.com/main-garland-1-1    20     red      true
+ball.newyear.example.com/main-garland-1-10   20     silver   true
+ball.newyear.example.com/main-garland-1-11   20     red      true
+ball.newyear.example.com/main-garland-1-12   20     gold     true
+ball.newyear.example.com/main-garland-1-13   20     blue     true
+ball.newyear.example.com/main-garland-1-14   20     green    true
+ball.newyear.example.com/main-garland-1-15   20     silver   true
+ball.newyear.example.com/main-garland-1-16   20     red      true
+ball.newyear.example.com/main-garland-1-2    20     gold     true
+ball.newyear.example.com/main-garland-1-3    20     blue     true
+ball.newyear.example.com/main-garland-1-4    20     green    true
+ball.newyear.example.com/main-garland-1-5    20     silver   true
+ball.newyear.example.com/main-garland-1-6    20     red      true
+ball.newyear.example.com/main-garland-1-7    20     gold     true
+ball.newyear.example.com/main-garland-1-8    20     blue     true
+ball.newyear.example.com/main-garland-1-9    20     green    true
+ball.newyear.example.com/main-garland-2-1    20     red      true
+ball.newyear.example.com/main-garland-2-10   20     silver   true
+ball.newyear.example.com/main-garland-2-11   20     red      true
+ball.newyear.example.com/main-garland-2-12   20     gold     true
+ball.newyear.example.com/main-garland-2-13   20     blue     true
+ball.newyear.example.com/main-garland-2-14   20     green    true
+ball.newyear.example.com/main-garland-2-15   20     silver   true
+ball.newyear.example.com/main-garland-2-16   20     red      true
+ball.newyear.example.com/main-garland-2-2    20     gold     true
+ball.newyear.example.com/main-garland-2-3    20     blue     true
+ball.newyear.example.com/main-garland-2-4    20     green    true
+ball.newyear.example.com/main-garland-2-5    20     silver   true
+ball.newyear.example.com/main-garland-2-6    20     red      true
+ball.newyear.example.com/main-garland-2-7    20     gold     true
+ball.newyear.example.com/main-garland-2-8    20     blue     true
+ball.newyear.example.com/main-garland-2-9    20     green    true
+ball.newyear.example.com/red-1               10     red      true
+ball.newyear.example.com/window-1            10     red      true
+ball.newyear.example.com/window-2            10     blue     true
+ball.newyear.example.com/window-3            10     green    true
+ball.newyear.example.com/window-4            10     red      true
+ball.newyear.example.com/window-5            10     blue     true
+ball.newyear.example.com/window-6            10     green    true
+ball.newyear.example.com/window-7            10     red      true
+ball.newyear.example.com/window-8            10     blue     true
+
+NAME                                 SIZE   GLOW   READY
+star.newyear.example.com/main-star   20     true   true
+
+NAME                                         COUNT   SIZE   LENGTHM   READY
+garland.newyear.example.com/main-garland-1   16      20     4         true
+garland.newyear.example.com/main-garland-2   16      20     4         true
+garland.newyear.example.com/window           8       10     4         true
+
+NAME                            HEIGHT   GARLANDS   STAR   READY
+tree.newyear.example.com/main   2        2          true   true
+
+spec:
+  garlandSize: 20
+  garlands: 2
+  height: 2
+  star: true
+status:
+  balls: 32
+  garlandLengthM: 4
+  garlands: 2
+  ready: true
+  star: true
+
+===== права =====
+yes
+yes
+yes
+no
+Warning: resource 'nodes' is not namespace scoped
+
+no
+
+===== логи контроллера =====
+status balls/main-garland-1-15 {'ready': True}
+status balls/main-garland-1-16 {'ready': True}
+status balls/main-garland-1-2 {'ready': True}
+status balls/main-garland-1-3 {'ready': True}
+status balls/main-garland-1-4 {'ready': True}
+status balls/main-garland-1-5 {'ready': True}
+status balls/main-garland-1-6 {'ready': True}
+status balls/main-garland-1-7 {'ready': True}
+status balls/main-garland-1-8 {'ready': True}
+status balls/main-garland-1-9 {'ready': True}
+status balls/main-garland-2-1 {'ready': True}
+status balls/main-garland-2-10 {'ready': True}
+status balls/main-garland-2-11 {'ready': True}
+status balls/main-garland-2-12 {'ready': True}
+status balls/main-garland-2-13 {'ready': True}
+status balls/main-garland-2-14 {'ready': True}
+status balls/main-garland-2-15 {'ready': True}
+status balls/main-garland-2-16 {'ready': True}
+status balls/main-garland-2-2 {'ready': True}
+status balls/main-garland-2-3 {'ready': True}
+status balls/main-garland-2-4 {'ready': True}
+status balls/main-garland-2-5 {'ready': True}
+status balls/main-garland-2-6 {'ready': True}
+status balls/main-garland-2-7 {'ready': True}
+status balls/main-garland-2-8 {'ready': True}
+status balls/main-garland-2-9 {'ready': True}
+status balls/red-1 {'ready': True}
+status balls/window-1 {'ready': True}
+status balls/window-2 {'ready': True}
+status balls/window-3 {'ready': True}
+status balls/window-4 {'ready': True}
+status balls/window-5 {'ready': True}
+status balls/window-6 {'ready': True}
+status balls/window-7 {'ready': True}
+status balls/window-8 {'ready': True}
+status stars/main-star {'ready': True}
+status garlands/main-garland-1 {'ready': True, 'balls': 16, 'lengthM': 4.0}
+status garlands/main-garland-2 {'ready': True, 'balls': 16, 'lengthM': 4.0}
+status garlands/window {'ready': True, 'balls': 8, 'lengthM': 4.0}
+status trees/main {'ready': True, 'garlands': 2, 'star': True, 'balls': 32, 'garlandLengthM': 4.0}
+
+шариков до рестарта: 41
+deployment.apps/ball-controller restarted
+Waiting for deployment "ball-controller" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "ball-controller" rollout to finish: 1 old replicas are pending termination...
+deployment "ball-controller" successfully rolled out
+шариков после рестарта: 41
+
+===== удаляю ёлку main =====
+tree.newyear.example.com "main" deleted from newyear namespace
+trees:
+No resources found in newyear namespace.
+оставшиеся garlands/stars:
+NAME                                 COUNT   SIZE   LENGTHM   READY
+garland.newyear.example.com/window   8       10     4         true
+шариков сейчас: 9

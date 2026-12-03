@@ -1,0 +1,79 @@
+# Garland — гирлянда, которая держит шарики.
+# Длина = count * spacing (метры). Длиннее 10 м на ёлку не влезает.
+# Если среди цветов есть gold, size не меньше 20: иначе Ball API отклонит дочерний шарик.
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: garlands.newyear.example.com
+spec:
+  group: newyear.example.com
+  scope: Namespaced
+  names:
+    kind: Garland
+    plural: garlands
+    singular: garland
+    shortNames: [gl]
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      subresources:
+        status: {}
+      additionalPrinterColumns:
+        - name: Count
+          type: integer
+          jsonPath: .spec.count
+        - name: Size
+          type: integer
+          jsonPath: .spec.size
+        - name: LengthM
+          type: number
+          jsonPath: .status.lengthM
+        - name: Ready
+          type: boolean
+          jsonPath: .status.ready
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required: [count, size, colors, spacing]
+              properties:
+                count:
+                  type: integer
+                  minimum: 1
+                  maximum: 100
+                  description: Сколько шариков держит гирлянда.
+                size:
+                  type: integer
+                  minimum: 1
+                  maximum: 100
+                  description: Диаметр каждого шарика, см.
+                colors:
+                  type: array
+                  minItems: 1
+                  maxItems: 20
+                  items:
+                    type: string
+                    enum: [red, gold, blue, green, silver]
+                  description: Цвета по кругу. i-й шарик получает colors[i % len].
+                spacing:
+                  type: number
+                  minimum: 0.05
+                  maximum: 10
+                  description: Шаг между шариками, метры. Длина гирлянды = count * spacing.
+              x-kubernetes-validations:
+                - rule: "double(self.count) * self.spacing <= 10.0"
+                  message: "гирлянда длиннее 10 м на ёлку не влезет"
+                - rule: "self.size >= 20 || !('gold' in self.colors)"
+                  message: "золотой шарик меньше 20 см не бывает"
+            status:
+              type: object
+              properties:
+                ready:
+                  type: boolean
+                balls:
+                  type: integer
+                lengthM:
+                  type: number

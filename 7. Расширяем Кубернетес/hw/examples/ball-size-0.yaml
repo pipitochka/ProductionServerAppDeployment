@@ -1,0 +1,8 @@
+apiVersion: newyear.example.com/v1
+kind: Ball
+metadata:
+  name: b0
+  namespace: newyear
+spec:
+  size: 0
+  color: red

@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ball-controller
+  namespace: newyear
+  labels:
+    app: ball-controller
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ball-controller
+  template:
+    metadata:
+      labels:
+        app: ball-controller
+    spec:
+      serviceAccountName: ball-controller
+      automountServiceAccountToken: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: controller
+          image: newyear-controller:hw7
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: NAMESPACE
+              value: newyear
+            - name: INTERVAL
+              value: "5"
+            - name: HOME
+              value: /tmp
+          resources:
+            requests:
+              cpu: 20m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
