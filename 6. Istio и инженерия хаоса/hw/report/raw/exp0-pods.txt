@@ -1,0 +1,4 @@
+NAME                          READY   STATUS    RESTARTS   AGE     IP            NODE                     NOMINATED NODE   READINESS GATES
+catalog-v1-6bf59cfd76-7wr7g   2/2     Running   0          4s      10.244.0.25   c06-mesh-control-plane   <none>           <none>
+catalog-v1-6bf59cfd76-hs8m2   2/2     Running   0          3m35s   10.244.0.16   c06-mesh-control-plane   <none>           <none>
+catalog-v1-6bf59cfd76-vnk4m   2/2     Running   0          3m35s   10.244.0.17   c06-mesh-control-plane   <none>           <none>

@@ -1,0 +1,33 @@
+# Кластер Kubernetes для стенда для практического задания.
+# Создаётся скриптом scripts/setup.sh командой:
+#   kind create cluster --config kind-config.yaml
+# Один узел (control-plane), он же запускает все поды.
+#
+# Узел kind — это Docker-контейнер. Чтобы сервисы из кластера были видны с вашего
+# компьютера, порты узла (NodePort-сервисы внутри кластера) пробрасываются на
+# 127.0.0.1 — с других компьютеров в сети стенд не виден.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: c06-mesh
+nodes:
+  - role: control-plane
+    # Образ узла = версия Kubernetes. Для kind важен именно digest (@sha256:...):
+    # так гарантируется образ, собранный для этой версии kind (v0.33.0).
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+    extraPortMappings:
+      - containerPort: 30180     # NodePort ingress gateway Istio — вход в магазин
+        hostPort: 20600
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+      - containerPort: 30181     # NodePort генератора нагрузки — страница «Пульт»
+        hostPort: 20601
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+      - containerPort: 30182     # NodePort Kiali
+        hostPort: 20602
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+      - containerPort: 30183     # NodePort Prometheus
+        hostPort: 20603
+        listenAddress: "127.0.0.1"
+        protocol: TCP

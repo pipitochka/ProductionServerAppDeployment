@@ -1,0 +1,23 @@
+# Эксперимент 2. «Платёжка сбоит».
+# Что делает: Istio обрывает примерно 30 % запросов к сервису payments и сам отвечает на них
+#   кодом 503, не пропуская запрос до payments. Это делает Envoy на стороне клиента — sidecar
+#   пода, который вызывает payments. Остальные 70 % запросов проходят как обычно.
+# Включить:   kubectl --context kind-c06-mesh apply -f chaos/02-payments-errors.yaml
+# Выключить:  kubectl --context kind-c06-mesh delete -f chaos/02-payments-errors.yaml
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: payments
+  namespace: shop
+spec:
+  hosts:
+    - payments
+  http:
+    - fault:
+        abort:
+          percentage:
+            value: 30         # доля запросов, %
+          httpStatus: 503     # каким кодом ответить вместо payments
+      route:
+        - destination:
+            host: payments

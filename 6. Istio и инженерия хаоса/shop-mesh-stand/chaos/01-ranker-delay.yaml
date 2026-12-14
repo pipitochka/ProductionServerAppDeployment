@@ -1,0 +1,23 @@
+# Эксперимент 1. «Ранжировщик тормозит».
+# Что делает: Istio задерживает на 3 секунды КАЖДЫЙ (100 %) запрос к сервису ranker.
+#   Задержку вносит Envoy на стороне клиента — sidecar пода, который вызывает ranker.
+#   Сам ranker исправен и отвечает как обычно; код сервисов не меняется.
+# Включить:   kubectl --context kind-c06-mesh apply -f chaos/01-ranker-delay.yaml
+# Выключить:  kubectl --context kind-c06-mesh delete -f chaos/01-ranker-delay.yaml
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: ranker
+  namespace: shop
+spec:
+  hosts:
+    - ranker
+  http:
+    - fault:
+        delay:
+          percentage:
+            value: 100        # доля запросов, %
+          fixedDelay: 3s      # на сколько задержать
+      route:
+        - destination:
+            host: ranker

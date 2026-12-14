@@ -1,0 +1,39 @@
+# Исправление к эксперименту 2.
+# Применить:  kubectl --context kind-c06-mesh apply -f fixes/02-retries.yaml
+# Убрать:     kubectl --context kind-c06-mesh delete -f fixes/02-retries.yaml
+#
+# Сбой — VirtualService payments: ~30 % запросов обрываются кодом 503 до payments.
+# Повторы рядом с fault не включаются, поэтому не VirtualService payments.
+# Цепочка: shop → orders → payments. orders при ошибке оплаты отвечает shop кодом 502
+# {"error": "payment failed"}. Повторяем этот прыжок.
+#
+# attempts: 2 — два повтора, всего до трёх попыток.
+# Вероятность успеха: 1 − 0,3³ ≈ 97,3 %, если отказы независимы.
+# perTryTimeout: 1s — оплата в норме 30–80 мс, 1 с не даёт зависшей попытке съесть бюджет.
+# Три попытки укладываются в клиентский таймаут loadgen (5 с).
+#
+# retryOn: gateway-error — это 502, 503 и 504. Политика Istio по умолчанию
+# (connect-failure,refused-stream,unavailable,cancelled,retriable-status-codes)
+# код 502 не повторяет: retriable-status-codes — это не ответ приложения 502.
+#
+# Цена: на один заказ shop делает в среднем 1 + 0,3 + 0,09 = 1,39 вызова orders.
+# POST /orders не идемпотентен: каждая попытка создаёт новый order_id и снова зовёт
+# оплату. В этом стенде fault обрывает запрос до payments, поэтому повторного списания
+# нет. В проде отказ после списания дал бы повторную оплату. Для POST /orders нужен
+# ключ идемпотентности; слепой повтор здесь — учебный компромисс.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: orders
+  namespace: shop
+spec:
+  hosts:
+    - orders
+  http:
+    - retries:
+        attempts: 2
+        perTryTimeout: 1s
+        retryOn: gateway-error
+      route:
+        - destination:
+            host: orders

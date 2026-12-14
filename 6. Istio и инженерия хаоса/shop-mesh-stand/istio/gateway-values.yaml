@@ -1,0 +1,30 @@
+# Значения Helm-чарта gateway (Istio 1.32.0) — ingress gateway, вход в магазин снаружи.
+# Ставится скриптом scripts/setup.sh примерно так:
+#   helm upgrade --install istio-ingress gateway --repo https://blob.istio.io/istio-release/charts \
+#     --version 1.32.0 -n istio-ingress --kube-context kind-c06-mesh -f istio/gateway-values.yaml
+# Имя релиза istio-ingress даёт подам метку istio=ingress — по ней ресурс Gateway
+# (app/ingress.yaml) выбирает, какой Envoy будет принимать трафик.
+
+# Одна реплика без автомасштабирования, маленький запрос ресурсов.
+autoscaling:
+  enabled: false
+replicaCount: 1
+resources:
+  requests:
+    cpu: 10m
+    memory: 64Mi
+
+service:
+  # В kind нет облачного балансировщика (LoadBalancer), поэтому NodePort с фиксированным
+  # портом 30180; kind-config.yaml пробрасывает его на 127.0.0.1:20600 вашего компьютера.
+  type: NodePort
+  ports:
+    - name: status-port
+      port: 15021
+      protocol: TCP
+      targetPort: 15021
+    - name: http2
+      port: 80
+      protocol: TCP
+      targetPort: 80
+      nodePort: 30180

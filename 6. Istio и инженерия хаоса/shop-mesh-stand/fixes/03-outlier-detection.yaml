@@ -1,0 +1,51 @@
+# Исправление к эксперименту 3.
+# Применить:  kubectl --context kind-c06-mesh apply -f fixes/03-outlier-detection.yaml
+# Убрать:     kubectl --context kind-c06-mesh delete -f fixes/03-outlier-detection.yaml
+#
+# catalog-v2 отвечает 500 на каждый запрос, а /healthz проходит, поэтому Kubernetes
+# считает под готовым и Service продолжает слать в него трафик.
+# Outlier detection — пассивная проверка на стороне Envoy клиента (поды shop).
+#
+# При 4 подах один сбойный — это 25 %. Envoy не исключит под, если после этого доля
+# исключённых превысит maxEjectionPercent. 25 как раз пускает один под из четырёх
+# и не даёт выкинуть все: при 100 % можно остаться без каталога.
+# consecutive5xxErrors: 5 — единичный сбой здорового пода не выкидывает его.
+# Плохой под ошибается всегда, пять 500 набираются за пару секунд.
+# interval 5s — как часто возвращать под после окна. baseEjectionTime 30s —
+# первое исключение на 30 с (дальше Envoy удлиняет).
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: catalog
+  namespace: shop
+spec:
+  host: catalog
+  trafficPolicy:
+    outlierDetection:
+      consecutive5xxErrors: 5
+      interval: 5s
+      baseEjectionTime: 30s
+      maxEjectionPercent: 25
+---
+# Дополнительное задание. Пока под ещё не исключён, запрос может попасть в catalog-v2
+# и получить 500. Повтор на GET /products безопасен: чтения без побочного эффекта,
+# вторая попытка с большой вероятностью попадёт в здоровый под.
+# POST /orders так повторять нельзя: каждая попытка — новый заказ и новое списание,
+# если оплата успела пройти до ошибки.
+# retryOn: 5xx, а не gateway-error: плохой под отвечает 500, gateway-error — это 502/503/504.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: catalog
+  namespace: shop
+spec:
+  hosts:
+    - catalog
+  http:
+    - retries:
+        attempts: 2
+        perTryTimeout: 1s
+        retryOn: 5xx
+      route:
+        - destination:
+            host: catalog

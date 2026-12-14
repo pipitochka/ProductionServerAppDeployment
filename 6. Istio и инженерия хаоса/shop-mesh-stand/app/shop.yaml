@@ -1,0 +1,86 @@
+# shop — витрина магазина: сюда приходят пользователи через ingress gateway.
+# Зовёт catalog (обязательно), recommendations (необязательно) и orders (при оформлении заказа).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop
+  labels:
+    app: shop
+    version: v1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: shop
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: shop                 # по метке app Service находит поды, а Istio и Kiali — «приложение»
+        version: v1               # метка version видна в метриках Istio (destination_version) и в Kiali
+    spec:
+      terminationGracePeriodSeconds: 20
+      containers:
+        - name: shop
+          image: python:3.12.16-slim
+          command: ["python", "-u", "/app/shop.py"]
+          env:
+            - name: SERVICE
+              value: shop
+            - name: VERSION
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['version']
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: WORKERS
+              value: "6"      # рабочих слотов на под: столько запросов под обрабатывает одновременно
+            - name: UPSTREAM_TIMEOUT
+              value: "10"     # таймаут клиента при вызове соседей, секунды
+            - name: PYTHONDONTWRITEBYTECODE
+              value: "1"
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: code
+              mountPath: /app
+              readOnly: true
+      volumes:
+        - name: code
+          configMap:
+            name: shop-code    # код всех сервисов (*.py), см. kustomization.yaml
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop
+  labels:
+    app: shop
+spec:
+  selector:
+    app: shop                 # все версии сервиса (v1, v2, ...) за одним адресом shop:8080
+  ports:
+    - name: http                # имя порта http — Istio понимает, что здесь HTTP
+      port: 8080
+      targetPort: http
