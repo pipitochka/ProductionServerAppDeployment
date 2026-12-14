@@ -1,0 +1,10 @@
+apiVersion: newyear.example.com/v1
+kind: Garland
+metadata:
+  name: window
+  namespace: newyear
+spec:
+  count: 8
+  size: 10
+  colors: [red, blue, green]
+  spacing: 0.5

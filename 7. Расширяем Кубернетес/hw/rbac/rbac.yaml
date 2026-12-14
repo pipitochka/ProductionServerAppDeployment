@@ -1,0 +1,37 @@
+# Учётка контроллера. Не default: у default в namespace нет прав на наши ресурсы.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ball-controller
+  namespace: newyear
+---
+# Права ровно на шарики, звёзды, гирлянды и ёлки в namespace newyear.
+# Лекционный контроллер только читает balls и пишет balls/status.
+# Семинар создаёт дочерние объекты, поэтому у той же учётки есть create/update/delete.
+# Секреты, узлы и cluster-admin сюда не входят.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: ball-controller
+  namespace: newyear
+rules:
+  - apiGroups: ["newyear.example.com"]
+    resources: ["balls", "stars", "garlands", "trees"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["newyear.example.com"]
+    resources: ["balls/status", "stars/status", "garlands/status", "trees/status"]
+    verbs: ["get", "patch", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ball-controller
+  namespace: newyear
+subjects:
+  - kind: ServiceAccount
+    name: ball-controller
+    namespace: newyear
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: ball-controller

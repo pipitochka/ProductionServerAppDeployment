@@ -1,0 +1,10 @@
+apiVersion: newyear.example.com/v1
+kind: Garland
+metadata:
+  name: too-long
+  namespace: newyear
+spec:
+  count: 25
+  size: 10
+  colors: [red, green]
+  spacing: 0.5
