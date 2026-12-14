@@ -1,0 +1,10 @@
+apiVersion: newyear.example.com/v1
+kind: Tree
+metadata:
+  name: main
+  namespace: newyear
+spec:
+  height: 200
+  garlands: 3
+  star: true
+  garlandSize: 8

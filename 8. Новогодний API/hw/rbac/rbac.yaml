@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: newyear-controller
+  namespace: newyear
+---
+# Ровно то, что перечислено в спецификации. Ёлку создаёт человек, поэтому
+# create/delete на trees нет. Секретов и wildcard нет.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: newyear-controller
+  namespace: newyear
+rules:
+  - apiGroups: ["newyear.example.com"]
+    resources: ["balls", "stars", "garlands", "trees"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["newyear.example.com"]
+    resources: ["balls", "stars", "garlands"]
+    verbs: ["create", "delete"]
+  - apiGroups: ["newyear.example.com"]
+    resources: ["balls/status", "stars/status", "garlands/status", "trees/status"]
+    verbs: ["patch", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: newyear-controller
+  namespace: newyear
+subjects:
+  - kind: ServiceAccount
+    name: newyear-controller
+    namespace: newyear
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: newyear-controller

@@ -1,0 +1,9 @@
+apiVersion: newyear.example.com/v1
+kind: Star
+metadata:
+  name: top
+  namespace: newyear
+spec:
+  size: 25
+  color: gold
+  glow: true
