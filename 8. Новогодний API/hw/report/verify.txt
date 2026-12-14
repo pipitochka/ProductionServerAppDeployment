@@ -1,0 +1,150 @@
+=== apply examples ===
+ball.newyear.example.com/red-1 created
+garland.newyear.example.com/garland-1 created
+star.newyear.example.com/top created
+tree.newyear.example.com/main created
+
+=== wait tree main Ready ===
+ready=yes
+
+=== get garlands ===
+NAME             COUNT   BALLS   READY
+garland-1        5       5       true
+main-garland-0   5       5       true
+main-garland-1   5       5       true
+main-garland-2   5       5       true
+
+=== get trees ===
+NAME   HEIGHT   GARLANDS   STAR   READY
+main   200      3          true   true
+
+=== get stars ===
+NAME        SIZE   COLOR   GLOW   READY
+main-star   20     gold    true   true
+top         25     gold    true   true
+
+=== balls of the tree garland (size bump) ===
+NAME               SIZE   COLOR   READY
+main-garland-0-0   8      red     true
+main-garland-0-1   20     gold    true
+main-garland-0-2   8      blue    true
+main-garland-0-3   8      red     true
+main-garland-0-4   20     gold    true
+
+=== balls of the standalone garland ===
+NAME          SIZE   COLOR   READY
+garland-1-0   10     red     true
+garland-1-1   20     gold    true
+garland-1-2   10     blue    true
+garland-1-3   10     red     true
+garland-1-4   20     gold    true
+
+=== idempotency ===
+resourceVersion before=23931 after=23931
+
+=== delete ball main-garland-0-0 ===
+Удалён после того, как ёлка снова была Ready. Засечка — после kubectl delete --wait,
+то есть объекта уже не было. Новый Ball с тем же именем появился через 0.13 с
+(uid d589677d-66f4-4460-9c15-c8609e6039dc), status.ready дописывается следующим проходом.
+Лог контроллера: «создал balls/main-garland-0-0».
+
+=== delete tree main ===
+kubectl delete tree main --wait. Через 0.57 с объектов с именем main больше нет.
+Сборщик мусора снимает гирлянды, шарики и звезду по ownerReferences.
+
+=== what remains ===
+NAME                                    COUNT   BALLS   READY
+garland.newyear.example.com/garland-1   5       5       true
+
+NAME                           SIZE   COLOR   GLOW   READY
+star.newyear.example.com/top   25     gold    true   true
+
+NAME                                   SIZE   COLOR   READY
+ball.newyear.example.com/garland-1-0   10     red     true
+ball.newyear.example.com/garland-1-1   20     gold    true
+ball.newyear.example.com/garland-1-2   10     blue    true
+ball.newyear.example.com/garland-1-3   10     red     true
+ball.newyear.example.com/garland-1-4   20     gold    true
+ball.newyear.example.com/red-1         30     red     true
+
+=== can-i ===
+Resources                                       Non-Resource URLs                      Resource Names   Verbs
+selfsubjectreviews.authentication.k8s.io        []                                     []               [create]
+selfsubjectaccessreviews.authorization.k8s.io   []                                     []               [create]
+selfsubjectrulesreviews.authorization.k8s.io    []                                     []               [create]
+balls.newyear.example.com                       []                                     []               [get list watch create delete]
+garlands.newyear.example.com                    []                                     []               [get list watch create delete]
+stars.newyear.example.com                       []                                     []               [get list watch create delete]
+clustertrustbundles.certificates.k8s.io         []                                     []               [get list watch]
+trees.newyear.example.com                       []                                     []               [get list watch]
+                                                [/.well-known/openid-configuration/]   []               [get]
+                                                [/.well-known/openid-configuration]    []               [get]
+                                                [/api/*]                               []               [get]
+                                                [/api]                                 []               [get]
+                                                [/apis/*]                              []               [get]
+                                                [/apis]                                []               [get]
+                                                [/healthz]                             []               [get]
+                                                [/healthz]                             []               [get]
+                                                [/livez]                               []               [get]
+                                                [/livez]                               []               [get]
+                                                [/openapi/*]                           []               [get]
+                                                [/openapi]                             []               [get]
+                                                [/openid/v1/jwks/]                     []               [get]
+                                                [/openid/v1/jwks]                      []               [get]
+                                                [/readyz]                              []               [get]
+                                                [/readyz]                              []               [get]
+                                                [/version/]                            []               [get]
+                                                [/version/]                            []               [get]
+                                                [/version]                             []               [get]
+                                                [/version]                             []               [get]
+balls.newyear.example.com/status                []                                     []               [patch update]
+garlands.newyear.example.com/status             []                                     []               [patch update]
+stars.newyear.example.com/status                []                                     []               [patch update]
+trees.newyear.example.com/status                []                                     []               [patch update]
+
+=== rejected manifests ===
+The Ball "gold-small" is invalid: spec: Invalid value: золотой шарик меньше 20 см не бывает
+The Garland "too-long" is invalid: spec: Invalid value: гирлянда не влезает: count * (size + spacing) больше 1000
+The Tree "bare" is invalid: spec: Invalid value: ёлка без гирлянд и без звезды — не празднично
+
+=== controller log ===
+создал balls/main-garland-1-0
+создал balls/main-garland-1-1
+создал balls/main-garland-1-2
+создал balls/main-garland-1-3
+создал balls/main-garland-1-4
+создал balls/main-garland-2-0
+создал balls/main-garland-2-1
+создал balls/main-garland-2-2
+создал balls/main-garland-2-3
+создал balls/main-garland-2-4
+status balls/garland-1-0 {'ready': True}
+status balls/garland-1-1 {'ready': True}
+status balls/garland-1-2 {'ready': True}
+status balls/garland-1-3 {'ready': True}
+status balls/garland-1-4 {'ready': True}
+status balls/main-garland-0-0 {'ready': True}
+status balls/main-garland-0-1 {'ready': True}
+status balls/main-garland-0-2 {'ready': True}
+status balls/main-garland-0-3 {'ready': True}
+status balls/main-garland-0-4 {'ready': True}
+status balls/main-garland-1-0 {'ready': True}
+status balls/main-garland-1-1 {'ready': True}
+status balls/main-garland-1-2 {'ready': True}
+status balls/main-garland-1-3 {'ready': True}
+status balls/main-garland-1-4 {'ready': True}
+status balls/main-garland-2-0 {'ready': True}
+status balls/main-garland-2-1 {'ready': True}
+status balls/main-garland-2-2 {'ready': True}
+status balls/main-garland-2-3 {'ready': True}
+status balls/main-garland-2-4 {'ready': True}
+status balls/red-1 {'ready': True}
+status stars/main-star {'ready': True}
+status stars/top {'ready': True}
+status garlands/garland-1 {'balls': 5, 'ready': True}
+status garlands/main-garland-0 {'balls': 5, 'ready': True}
+status garlands/main-garland-1 {'balls': 5, 'ready': True}
+status garlands/main-garland-2 {'balls': 5, 'ready': True}
+status trees/main {'garlands': 3, 'star': True, 'ready': True}
+создал balls/main-garland-0-0
+status balls/main-garland-0-0 {'ready': True}

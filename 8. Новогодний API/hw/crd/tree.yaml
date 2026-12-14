@@ -1,0 +1,68 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: trees.newyear.example.com
+spec:
+  group: newyear.example.com
+  scope: Namespaced
+  names:
+    kind: Tree
+    plural: trees
+    singular: tree
+    shortNames: [tr]
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      subresources:
+        status: {}
+      additionalPrinterColumns:
+        - name: Height
+          type: integer
+          jsonPath: .spec.height
+        - name: Garlands
+          type: integer
+          jsonPath: .status.garlands
+        - name: Star
+          type: boolean
+          jsonPath: .status.star
+        - name: Ready
+          type: boolean
+          jsonPath: .status.ready
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required: [height]
+              properties:
+                height:
+                  type: integer
+                  minimum: 50
+                  maximum: 500
+                garlands:
+                  type: integer
+                  minimum: 0
+                  maximum: 10
+                  default: 1
+                star:
+                  type: boolean
+                  default: true
+                garlandSize:
+                  type: integer
+                  minimum: 1
+                  maximum: 100
+                  default: 10
+              x-kubernetes-validations:
+                - rule: "self.garlands > 0 || self.star"
+                  message: "ёлка без гирлянд и без звезды — не празднично"
+            status:
+              type: object
+              properties:
+                garlands:
+                  type: integer
+                star:
+                  type: boolean
+                ready:
+                  type: boolean
